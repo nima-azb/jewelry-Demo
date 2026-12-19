@@ -264,8 +264,8 @@ export function DorrinExperience() {
             ref={videoRef}
             className="dorrin-video"
             data-hero={activeIndex === 0}
-            src="video/dorrin-journey.mp4"
-            poster="video/poster.jpg"
+            src="/video/dorrin-journey.mp4"
+            poster="/video/poster.jpg"
             muted
             playsInline
             preload="auto"

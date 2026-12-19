@@ -6,7 +6,7 @@ node_modules/
 out/
 
 # Local raw source media (served copy lives in public/video/)
-video/
+/video/
 
 # Environment & debug logs
 .env
