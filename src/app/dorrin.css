@@ -1,0 +1,820 @@
+:root {
+  --d-bg: #161310;
+  --d-surface: #221d18;
+  --d-travertine: #ede6dc;
+  --d-ivory: #f6f2eb;
+  --d-muted: #c9bfb2;
+  --d-brass: #c9ae7c;
+  --d-brass-bright: #dfc89c;
+  --d-line: rgba(237, 230, 220, 0.16);
+  --d-line-strong: rgba(201, 174, 124, 0.45);
+  --d-font: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  --d-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--d-bg);
+  color: var(--d-ivory);
+  font-family: var(--d-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--d-bg);
+  color: var(--d-ivory);
+  font-family: var(--d-font);
+  overflow-x: clip;
+}
+
+/* Native CSS Scroll-Driven Progress Bar */
+.dorrin-progress {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--d-brass), var(--d-brass-bright));
+  transform-origin: right center;
+  transform: scaleX(0);
+  z-index: 60;
+  pointer-events: none;
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .dorrin-progress {
+    animation: dorrin-progress-grow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+
+  @keyframes dorrin-progress-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Minimalist Luxury Header */
+.dorrin-nav {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 50;
+  padding: 18px clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 19, 16, 0.72) 0%,
+    rgba(22, 19, 16, 0.28) 65%,
+    rgba(22, 19, 16, 0) 100%
+  );
+  transition: background 320ms var(--d-ease);
+  pointer-events: none;
+}
+
+.dorrin-nav[data-hero="true"] {
+  background: transparent;
+}
+
+.dorrin-nav > * {
+  pointer-events: auto;
+}
+
+.dorrin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--d-ivory);
+}
+
+.dorrin-brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--d-line-strong);
+  background: rgba(22, 19, 16, 0.6);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--d-brass-bright);
+}
+
+.dorrin-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dorrin-brand__fa {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dorrin-brand__en {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--d-brass);
+  font-weight: 500;
+}
+
+.dorrin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--d-line-strong);
+  background: rgba(22, 19, 16, 0.65);
+  backdrop-filter: blur(10px);
+  color: var(--d-ivory);
+  font-family: var(--d-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 240ms var(--d-ease),
+    border-color 240ms var(--d-ease),
+    transform 240ms var(--d-ease);
+}
+
+.dorrin-btn:hover {
+  background: var(--d-brass);
+  border-color: var(--d-brass);
+  color: #161310;
+}
+
+.dorrin-btn--solid {
+  background: var(--d-brass);
+  border-color: var(--d-brass);
+  color: #161310;
+  font-weight: 600;
+}
+
+.dorrin-btn--solid:hover {
+  background: var(--d-brass-bright);
+  border-color: var(--d-brass-bright);
+}
+
+.dorrin-btn--sm {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 12.5px;
+}
+
+/* Scroll-Driven Video Journey */
+.dorrin-journey {
+  position: relative;
+  width: 100%;
+}
+
+.dorrin-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  z-index: 1;
+  background: var(--d-bg);
+}
+
+.dorrin-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.dorrin-video[data-hero="true"] {
+  object-position: center top;
+}
+
+/* RTL Scrim: protects Persian copy on the right while keeping jewelry on left third crystal clear */
+.dorrin-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 480ms var(--d-ease);
+  background:
+    linear-gradient(
+      to left,
+      rgba(20, 17, 14, 0.78) 0%,
+      rgba(20, 17, 14, 0.56) 34%,
+      rgba(20, 17, 14, 0.16) 56%,
+      rgba(20, 17, 14, 0) 76%
+    ),
+    linear-gradient(
+      to top,
+      rgba(20, 17, 14, 0.52) 0%,
+      rgba(20, 17, 14, 0) 24%
+    );
+}
+
+.dorrin-scrim[data-scrim-visible="false"] {
+  opacity: 0;
+}
+
+/* Left-edge chapter rail (placed on left so right stays open for RTL editorial text) */
+.dorrin-rail {
+  position: fixed;
+  left: clamp(16px, 2.5vw, 36px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dorrin-rail__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 230, 220, 0.5);
+  background: rgba(22, 19, 16, 0.4);
+  cursor: pointer;
+  transition:
+    transform 240ms var(--d-ease),
+    background-color 240ms var(--d-ease),
+    border-color 240ms var(--d-ease);
+}
+
+.dorrin-rail__dot[data-active="true"] {
+  background: var(--d-brass-bright);
+  border-color: var(--d-brass-bright);
+  transform: scale(1.35);
+}
+
+/* Scroll Chapters Overlay */
+.dorrin-chapters {
+  position: relative;
+  z-index: 10;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+
+.dorrin-chapter {
+  min-height: 170svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.dorrin-chapter-layout {
+  position: sticky;
+  top: clamp(96px, 20svh, 180px);
+  margin-block: 32svh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.dorrin-chapter--hero .dorrin-chapter-layout {
+  top: clamp(160px, 26svh, 280px);
+}
+
+.dorrin-chapter-layout--split {
+  justify-content: space-between;
+  padding-inline-end: clamp(24px, 3vw, 44px);
+}
+
+.dorrin-card {
+  pointer-events: none;
+  width: min(460px, 100%);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 18px;
+  border: 1px solid var(--d-line);
+  background: rgba(22, 19, 16, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+  transition:
+    opacity 420ms var(--d-ease),
+    transform 420ms var(--d-ease),
+    border-color 420ms var(--d-ease);
+}
+
+.dorrin-chapter[data-active="true"] .dorrin-card {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  border-color: var(--d-line-strong);
+}
+
+.dorrin-card--hero {
+  width: min(410px, 100%);
+  padding: clamp(20px, 2.5vw, 30px);
+}
+
+.dorrin-card--detail {
+  width: min(330px, 100%);
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(22, 19, 16, 0.56);
+}
+
+.dorrin-card--detail .dorrin-card__title {
+  font-size: clamp(20px, 2.1vw, 26px);
+  margin-bottom: 6px;
+}
+
+.dorrin-card--detail .dorrin-card__sub {
+  font-size: 13.5px;
+  margin-bottom: 10px;
+}
+
+.dorrin-card--detail .dorrin-card__desc {
+  font-size: 13px;
+  line-height: 1.75;
+  margin-bottom: 16px;
+}
+
+.dorrin-card--store {
+  width: min(440px, 100%);
+}
+
+.dorrin-store-card {
+  width: min(300px, 100%);
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: rgba(22, 19, 16, 0.56);
+}
+
+.dorrin-store-card__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--d-ivory);
+}
+
+.dorrin-store-card__desc {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--d-travertine);
+}
+
+.dorrin-store-card__list {
+  margin-bottom: 16px;
+}
+
+.dorrin-store-card__list li {
+  padding: 7px 0;
+  font-size: 12px;
+}
+
+.dorrin-store-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dorrin-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--d-brass-bright);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.dorrin-card__num {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--d-line-strong);
+  font-size: 11px;
+}
+
+.dorrin-card__title {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.8vw, 36px);
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--d-ivory);
+}
+
+.dorrin-card__sub {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--d-brass-bright);
+  font-weight: 400;
+}
+
+.dorrin-card__desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--d-travertine);
+}
+
+.dorrin-specs {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  border-top: 1px solid var(--d-line);
+}
+
+.dorrin-specs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--d-line);
+  font-size: 13px;
+}
+
+.dorrin-specs__label {
+  color: var(--d-muted);
+}
+
+.dorrin-specs__val {
+  color: var(--d-ivory);
+  font-weight: 500;
+  text-align: left;
+}
+
+.dorrin-scroll-hint {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--d-muted);
+}
+
+/* Storefront Sign Footer (located inside the brass-framed sign at end of video) */
+.dorrin-footer-chapter {
+  min-height: 120svh;
+  height: 120svh;
+  padding: 0;
+  pointer-events: none;
+}
+
+.dorrin-sign-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, calc(100svh * 16 / 9));
+  height: max(100svh, calc(100vw * 9 / 16));
+  z-index: 15;
+  pointer-events: none;
+}
+
+.dorrin-sign-plaque {
+  pointer-events: none;
+  position: absolute;
+  left: 24.4%;
+  top: 28.2%;
+  width: 53.3%;
+  height: 27.6%;
+  padding: clamp(10px, 1.3vw, 22px) clamp(14px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 0.8vw, 12px);
+  color: #19140f;
+  background: transparent;
+  text-shadow: 0 1px 0 rgba(255, 250, 242, 0.45);
+  opacity: 0;
+  transform: none;
+  transition: opacity 320ms var(--d-ease);
+}
+
+.dorrin-footer-chapter[data-active="true"] .dorrin-sign-plaque {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dorrin-sign-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: clamp(6px, 0.7vw, 10px);
+  border-bottom: 1px solid rgba(28, 22, 16, 0.16);
+}
+
+.dorrin-sign-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dorrin-sign-brand h2 {
+  margin: 0;
+  font-size: clamp(16px, 1.65vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1c1610;
+}
+
+.dorrin-sign-latin {
+  font-size: clamp(9px, 0.75vw, 11px);
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: #694d1e;
+}
+
+.dorrin-sign-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(30px, 2.4vw, 38px);
+  padding: 0 clamp(12px, 1.2vw, 18px);
+  border-radius: 999px;
+  border: 1px solid #1c1610;
+  background: #1c1610;
+  color: #f6f2eb;
+  font-family: var(--d-font);
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 220ms var(--d-ease),
+    border-color 220ms var(--d-ease);
+}
+
+.dorrin-sign-btn:hover {
+  background: #7a5c28;
+  border-color: #7a5c28;
+}
+
+.dorrin-sign-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: clamp(8px, 1.2vw, 20px);
+  align-items: start;
+}
+
+.dorrin-sign-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dorrin-sign-label {
+  font-size: clamp(10px, 0.75vw, 11.5px);
+  font-weight: 600;
+  color: #694d1e;
+}
+
+.dorrin-sign-val,
+.dorrin-sign-links {
+  font-size: clamp(10.5px, 0.85vw, 13px);
+  line-height: 1.5;
+  color: #1c1610;
+  font-weight: 500;
+}
+
+.dorrin-sign-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dorrin-sign-links a {
+  color: #1c1610;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(28, 22, 16, 0.28);
+  transition: color 200ms var(--d-ease), border-color 200ms var(--d-ease);
+}
+
+.dorrin-sign-links a:hover {
+  color: #7a5c28;
+  border-bottom-color: #7a5c28;
+}
+
+.dorrin-sign-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: clamp(5px, 0.6vw, 8px);
+  border-top: 1px solid rgba(28, 22, 16, 0.14);
+  font-size: clamp(9.5px, 0.72vw, 11.5px);
+  color: #4f4337;
+}
+
+/* Native Appointment Dialog */
+.dorrin-dialog {
+  border: 1px solid var(--d-line-strong);
+  border-radius: 20px;
+  background: #1b1713;
+  color: var(--d-ivory);
+  padding: clamp(24px, 3.5vw, 36px);
+  width: min(480px, calc(100vw - 32px));
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+  font-family: var(--d-font);
+}
+
+.dorrin-dialog::backdrop {
+  background: rgba(10, 8, 6, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.dorrin-dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dorrin-dialog__head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dorrin-dialog__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--d-line);
+  background: transparent;
+  color: var(--d-ivory);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.dorrin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dorrin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.dorrin-field label {
+  color: var(--d-muted);
+}
+
+.dorrin-field input,
+.dorrin-field select {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--d-line);
+  background: #25201b;
+  color: var(--d-ivory);
+  font-family: var(--d-font);
+  font-size: 14px;
+}
+
+.dorrin-field input:focus,
+.dorrin-field select:focus {
+  outline: 2px solid var(--d-brass);
+  outline-offset: 1px;
+}
+
+.dorrin-success {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--d-line-strong);
+  background: rgba(201, 174, 124, 0.1);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* Mobile & Reduced Motion */
+@media (max-width: 1024px) {
+  .dorrin-store-card {
+    display: none;
+  }
+
+  .dorrin-chapter-layout--split {
+    padding-inline-end: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .dorrin-footer__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .dorrin-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(20, 17, 14, 0.88) 0%,
+      rgba(20, 17, 14, 0.52) 45%,
+      rgba(20, 17, 14, 0.1) 75%
+    );
+  }
+
+  .dorrin-chapter {
+    padding: 0 16px;
+  }
+
+  .dorrin-chapter-layout {
+    top: clamp(88px, 18svh, 150px);
+    margin-block: 28svh;
+  }
+
+  .dorrin-card {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .dorrin-rail {
+    display: none;
+  }
+
+  .dorrin-footer-chapter {
+    padding: 0 12px;
+  }
+
+  .dorrin-sign-stage {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+  }
+
+  .dorrin-sign-plaque {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    padding: 18px 16px;
+    border: 0;
+    background: transparent;
+    gap: 12px;
+  }
+
+  .dorrin-sign-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dorrin-sign-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dorrin-sign-legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dorrin-card,
+  .dorrin-sign-plaque {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
